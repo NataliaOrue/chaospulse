@@ -25,25 +25,35 @@ fault:
 
 Levanta el server:
 
+```
 PYTHONPATH=src python -m chaospulse.cli
+```
 
 Proba que anda:
 
+```
 curl http://localhost:8001/get
+```
 
 ## Control en caliente
 
 Ver el caos actual:
 
+```
 curl http://localhost:8001/__chaos
+```
 
 Romper todo a proposito (100% de errores):
 
+```
 curl -X POST http://localhost:8001/__chaos -H "Content-Type: application/json" -d '{"error_rate": 1.0}'
+```
 
 Volver a la normalidad:
 
+```
 curl -X POST http://localhost:8001/__chaos -H "Content-Type: application/json" -d '{"error_rate": 0.0, "latency_ms": 0}'
+```
 
 ## Que inyecta
 
