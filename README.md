@@ -12,12 +12,14 @@ uv pip install -e .
 
 Edita chaos.yaml:
 
+```yaml
 target_url: "https://httpbin.org"
 port: 8001
 fault:
   latency_ms: 500
   error_rate: 0.2
   error_status: 500
+```
 
 ## Uso
 
